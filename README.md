@@ -7,6 +7,7 @@ A library for Rails developers who are not willing to leave data migrations to c
 ## Table of Contents
 
 - [Rationale](#rationale)
+- [Requirements](#requirements)
 - [Install](#install)
 - [Usage](#usage)
   - [Create a Data Migration](#create-a-data-migration)
@@ -58,6 +59,17 @@ It assumes that:
 - You run data migrations only on production and rely on seed [scripts][seed-scripts] for local development.
 - You run data migrations manually.
 - You want to test data migrations in a thorough and automated manner.
+
+
+
+## Requirements
+<sup>[(Back to top)](#table-of-contents)</sup>
+
+- Ruby 3.3 or newer
+- Rails 8.0 or newer
+
+Only versions of [Ruby][ruby-maintenance] and [Rails][rails-maintenance] that
+have not reached end-of-life are supported.
 
 
 
@@ -309,7 +321,7 @@ Here a regular Rails migration:
 
 ```ruby
 # db/migrate/20220605083010_backfill_users_name.rb
-class BackfillUsersName < ActiveRecord::Migration[7.0]
+class BackfillUsersName < ActiveRecord::Migration[8.1]
   def up
     User.all.each do |user|
       user.name = "#{user.first_name} #{user.last_name}"
@@ -334,7 +346,7 @@ To avoid issues 1-3, we can rewrite the migration to:
 
 ```ruby
 # db/migrate/20220605083010_backfill_users_name.rb
-class BackfillUsersName < ActiveRecord::Migration[7.0]
+class BackfillUsersName < ActiveRecord::Migration[8.1]
   def up
     User.where(name: nil).find_each do |user|
       user.update_column(:name, "#{user.first_name} #{user.last_name}")
@@ -418,6 +430,8 @@ The gem is available as open source under the terms of the [MIT License](https:/
 
 [ci-image]: https://github.com/lunohodov/monarch/actions/workflows/ci.yml/badge.svg
 [ci]: https://github.com/lunohodov/monarch/actions/workflows/ci.yml
+[rails-maintenance]: https://rubyonrails.org/maintenance
+[ruby-maintenance]: https://www.ruby-lang.org/en/downloads/branches/
 [seed-scripts]: https://thoughtbot.com/blog/priming-the-pump
 [sync-issue]: https://github.com/mperham/sidekiq/wiki/FAQ#why-am-i-seeing-a-lot-of-cant-find-modelname-with-id12345-errors-with-sidekiq
 [version-image]: https://badge.fury.io/rb/monarch_migrate.svg

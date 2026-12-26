@@ -5,6 +5,7 @@ ENV["RAILS_ENV"] ||= "test"
 require "fake/application"
 require "fileutils"
 require "minitest/autorun"
+require "minitest/mock"
 require "rails"
 require "rails/test_help"
 
