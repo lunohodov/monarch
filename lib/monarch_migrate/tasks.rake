@@ -13,12 +13,7 @@ namespace :data do
         Kernel.abort "Data migrations table does not exist yet."
       end
 
-      database =
-        if Rails::VERSION::MAJOR < 6
-          ActiveRecord::Base.connection_config[:database]
-        else
-          ActiveRecord::Base.connection_db_config.database
-        end
+      database = ActiveRecord::Base.connection_db_config.database
 
       puts "\ndatabase: #{database}\n\n"
       puts "#{"Status".center(8)}  #{"Data Migration ID".ljust(19)}  Data Migration Name"
