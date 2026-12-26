@@ -5,6 +5,7 @@ gemspec name: "monarch_migrate"
 
 gem "appraisal"
 gem "break"
+gem "minitest-mock"
 gem "pry", require: false
 gem "rake"
 gem "rspec-rails"
